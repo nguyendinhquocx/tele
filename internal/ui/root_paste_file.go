@@ -18,6 +18,9 @@ import (
 // maxZipBytes is Telegram's upload limit for a regular account.
 const maxZipBytes = 2 << 30
 
+// quitArmWindow is how long a second ctrl+c still counts as "quit".
+const quitArmWindow = 2 * time.Second
+
 type folderZippedMsg struct {
 	chatID int64
 	path   string

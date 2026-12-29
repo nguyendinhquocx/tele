@@ -23,3 +23,16 @@ func TestPastedPathIsStagedAndBackspaceRestoresText(t *testing.T) {
 	assert.Equal(t, 0, m.PendingAttachmentCount())
 	assert.Equal(t, path, m.Chat().DraftText())
 }
+
+func TestCtrlCAndCtrlUDropStagedFilesWithoutQuitting(t *testing.T) {
+	for _, code := range []rune{'c', 'u'} {
+		m, _ := newRootOnChat(t)
+		nm, _ := m.Update(tea.PasteMsg{Content: writeTempFile(t, "note.txt", "hi")})
+		m = nm.(ui.RootModel)
+
+		nm, cmd := m.Update(tea.KeyPressMsg{Code: code, Mod: tea.ModCtrl})
+		m = nm.(ui.RootModel)
+		assert.Equal(t, 0, m.PendingAttachmentCount(), "ctrl+%c", code)
+		assert.Nil(t, cmd, "ctrl+%c must not quit", code)
+	}
+}

@@ -249,6 +249,7 @@ type RootModel struct {
 	// backspace on an empty draft can turn them back into text.
 	pastedPaths   string
 	zipping       int // folders still being archived
+	quitArmedAt   time.Time
 	lastPickerDir string
 
 	// logoTicking / spinnerTicking track whether each animation loop is currently

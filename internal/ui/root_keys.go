@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"time"
+
 	"fmt"
 
 	tea "charm.land/bubbletea/v2"
@@ -208,6 +210,13 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, cmd
 	}
 
+	// Outside insert mode ctrl+c also drops staged files before it may quit.
+	if m.focus == FocusChat && m.vimState.Mode != keys.ModeInsert &&
+		keys.NormalizeKey(keyStr) == "ctrl+c" && len(m.pendingAttachments) > 0 {
+		m.clearPendingAttachments()
+		return m, nil
+	}
+
 	// In insert mode, bypass global bindings and pass key directly to chat/composer
 	if m.focus == FocusChat && m.vimState.Mode == keys.ModeInsert {
 		// While the mention popup is open it owns navigation/selection keys.
@@ -226,15 +235,29 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		if keys.NormalizeKey(keyStr) == "ctrl+t" && len(m.pendingAttachments) > 0 {
 			return m.toggleSendAs()
 		}
-		// ctrl+c empties the draft first; on an empty one it quits.
+		// ctrl+c empties the composer, text and staged files alike. On an empty
+		// one it takes a second press to quit, so clearing never closes the app.
 		if keys.NormalizeKey(keyStr) == "ctrl+c" {
-			if m.chat.DraftText() != "" {
+			if m.chat.DraftText() != "" || len(m.pendingAttachments) > 0 {
 				m.chat.ClearDraftText()
+				m.clearPendingAttachments()
 				return m, m.syncMentionPopup()
+			}
+			if time.Since(m.quitArmedAt) > quitArmWindow {
+				m.quitArmedAt = time.Now()
+				return m, func() tea.Msg {
+					return StatusErrMsg{Text: "ctrl+c again to quit", Sev: components.SeverityInfo}
+				}
 			}
 			if next, cmd, ok := m.globalAction(m.keyMap.Resolve(keys.ContextGlobal, "ctrl+c")); ok {
 				return next, cmd
 			}
+		}
+		// ctrl+u on an empty draft drops the staged files; with text it keeps
+		// its usual meaning.
+		if keys.NormalizeKey(keyStr) == "ctrl+u" && m.chat.DraftText() == "" && len(m.pendingAttachments) > 0 {
+			m.clearPendingAttachments()
+			return m, nil
 		}
 		if keyStr == "enter" && m.zipping > 0 {
 			return m, func() tea.Msg {
