@@ -17,6 +17,10 @@ var stripForConsole = runtime.GOOS == "windows"
 // text is untouched.
 func consoleSafe(s string) string {
 	s = norm.NFC.String(s) // decomposed Vietnamese keeps its accents
+	// Nearly every frame has nothing to rewrite; this runs on every redraw.
+	if strings.IndexFunc(s, needsRewrite) < 0 {
+		return s
+	}
 	var b strings.Builder
 	b.Grow(len(s))
 	runes := []rune(s)
@@ -43,6 +47,19 @@ func consoleSafe(s string) string {
 		}
 	}
 	return b.String()
+}
+
+// needsRewrite reports whether r can start a sequence consoleSafe changes.
+func needsRewrite(r rune) bool {
+	switch {
+	case r < 0x300, r >= 0x2500 && r < 0x2600: // ASCII, Latin, box drawing
+		return false
+	case r == 0x200D, r == 0x20E3, r >= 0x1F1E6 && r <= 0x1F1FF, isSkinTone(r):
+		return true
+	case r >= 0xFE00 && r <= 0xFE0F:
+		return false
+	}
+	return unicode.In(r, unicode.Mn, unicode.Mc, unicode.Me)
 }
 
 func isSkinTone(r rune) bool { return r >= 0x1F3FB && r <= 0x1F3FF }

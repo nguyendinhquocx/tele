@@ -195,7 +195,14 @@ func (m RootModel) handleMouseClick(mo tea.Mouse) (tea.Model, tea.Cmd) {
 
 	case regionFolders:
 		res, fcmd := m.focusPane(FocusFolders)
-		return res, tea.Batch(blurCmd, fcmd)
+		m = res.(RootModel)
+		// Picking a folder also leaves a forum, back to that folder's chats.
+		if m.folderBar == nil || !m.folderBar.SetCursor(localY) {
+			return m, tea.Batch(blurCmd, fcmd)
+		}
+		newPane, pick := m.folderBar.Update(keys.ActionMsg{Action: keys.ActionConfirm})
+		m.folderBar = newPane.(*screens.FoldersModel)
+		return m, tea.Batch(blurCmd, fcmd, pick)
 	}
 	return m, blurCmd
 }

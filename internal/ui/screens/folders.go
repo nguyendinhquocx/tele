@@ -106,6 +106,15 @@ func (m *FoldersModel) ScrollInfo() components.ScrollInfo {
 func (m *FoldersModel) Folders() []domain.FolderFilter { return m.folders }
 func (m *FoldersModel) Context() keys.Context          { return keys.ContextFolders }
 
+// SetCursor moves the cursor to a row, reporting whether a folder is there.
+func (m *FoldersModel) SetCursor(i int) bool {
+	if i < 0 || i >= len(m.folders) {
+		return false
+	}
+	m.cursor = i
+	return true
+}
+
 // SelectedFilter returns the currently active filter. Nil means All Chats.
 func (m *FoldersModel) SelectedFilter() *domain.FolderFilter {
 	if m.activeIdx == 0 {
