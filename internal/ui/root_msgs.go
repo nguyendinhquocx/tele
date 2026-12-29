@@ -146,6 +146,7 @@ type documentOpenDoneMsg struct {
 type fileDownloadDoneMsg struct {
 	serial int
 	text   string
+	path   string // set on success, to be copied
 	sev    components.Severity
 }
 

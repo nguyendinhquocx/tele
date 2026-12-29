@@ -399,7 +399,11 @@ func (m RootModel) handleFileDownloadDone(msg fileDownloadDoneMsg) (RootModel, t
 	}
 	serial := m.toasts.Add(components.ToastKindOf(msg.sev), msg.text)
 	d := durationFor(msg.sev)
-	return m, tea.Tick(d, func(time.Time) tea.Msg { return ClearStatusErrMsg{Serial: serial} })
+	expire := tea.Tick(d, func(time.Time) tea.Msg { return ClearStatusErrMsg{Serial: serial} })
+	if msg.path != "" {
+		return m, tea.Batch(expire, copyToClipboardCmd(msg.path))
+	}
+	return m, expire
 }
 
 // retryChatLoadMsg re-triggers loading a chat's history after a load failure,

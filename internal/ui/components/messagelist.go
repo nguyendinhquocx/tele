@@ -38,6 +38,7 @@ type MessageList struct {
 	// no message is selected or no render has happened yet.
 	selRect   Rect
 	selRectOK bool
+	rowSpans  []rowSpan
 
 	// outbox is the chat's queued sends, drawn after the window. They are not
 	// messages: they have no ID, and they carry a state and a reason instead

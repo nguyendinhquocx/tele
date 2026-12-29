@@ -406,6 +406,9 @@ func (m *ChatModel) SelectedBubbleRect() (components.Rect, bool) {
 // bound where a menu anchored to a bubble may be placed.
 func (m *ChatModel) MessageListHeight() int { return m.msgList.ViewHeight() }
 
+// SelectMessageAtRow selects the message drawn at a row of the message list.
+func (m *ChatModel) SelectMessageAtRow(row int) (int, bool) { return m.msgList.SelectAtRow(row) }
+
 // ScrollInfo reports the message list's scroll position for the pane scrollbar.
 func (m *ChatModel) ScrollInfo() components.ScrollInfo { return m.msgList.ScrollInfo() }
 func (m *ChatModel) ScrollToMessage(id int) bool       { return m.msgList.ScrollToMessage(id) }

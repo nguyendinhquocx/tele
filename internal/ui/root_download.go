@@ -213,7 +213,7 @@ func saveFileCmd(ctx context.Context, o Owner, chatID int64, msgID int, slot dom
 			text, sev, _ := errText("download", err)
 			return fileDownloadDoneMsg{serial: serial, text: text, sev: sev}
 		}
-		return fileDownloadDoneMsg{serial: serial, text: "Saved to " + path, sev: components.SeverityInfo}
+		return fileDownloadDoneMsg{serial: serial, text: "Saved to " + path, path: path, sev: components.SeverityInfo}
 	}
 }
 

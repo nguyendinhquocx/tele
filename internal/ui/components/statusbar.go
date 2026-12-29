@@ -226,6 +226,11 @@ func (sb *StatusBar) hints() string {
 	for _, it := range items {
 		parts = append(parts, sb.renderFooterItem(it, a))
 	}
+	// A narrow window would wrap the bar onto a second row, so hints are shed
+	// from before the last two: help and quit stay. 12 covers the mode label.
+	for sb.width > 0 && len(parts) > 2 && lipgloss.Width(joinHints(parts...)) > sb.width-12 {
+		parts = append(parts[:len(parts)-3], parts[len(parts)-2:]...)
+	}
 	return joinHints(parts...)
 }
 
@@ -274,18 +279,25 @@ func (sb *StatusBar) profile() []footerItem {
 		return []footerItem{
 			{kind: fiNav, ctx: keys.ContextChat, down: keys.ActionDown, up: keys.ActionUp},
 			{kind: fiNav, ctx: keys.ContextChat, down: keys.ActionCursorDown, up: keys.ActionCursorUp},
-			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionInsert},
-			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionAttach},
-			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionOpenInViewer},
-			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionCopyMessage},
-			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionQuit},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionInsert, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionOpenContextMenu, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionReply, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionMessageSearch, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionOpenInViewer, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionCopyMessage, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionDownloadFile, labelOverride: "save", keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextChat, action: keys.ActionAttach, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionShowHelp, labelOverride: "keys", keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionQuit, keyFirst: true},
 		}
 	case sb.activePane == "chatlist":
 		return []footerItem{
 			{kind: fiNav, ctx: keys.ContextChatList, down: keys.ActionDown, up: keys.ActionUp},
 			{kind: fiSingle, ctx: keys.ContextChatList, action: keys.ActionConfirm},
-			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionChatSearch},
-			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionQuit},
+			{kind: fiSingle, ctx: keys.ContextChatList, action: keys.ActionOpenContextMenu, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionChatSearch, keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionShowHelp, labelOverride: "keys", keyFirst: true},
+			{kind: fiSingle, ctx: keys.ContextGlobal, action: keys.ActionQuit, keyFirst: true},
 		}
 	}
 	return nil

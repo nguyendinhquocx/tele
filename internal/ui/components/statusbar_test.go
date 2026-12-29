@@ -162,7 +162,7 @@ func TestStatusBar_ChatNormalHints(t *testing.T) {
 	view := strip(sb.View())
 	assert.Contains(t, view, "↑ scroll ↓")
 	assert.Contains(t, view, "j/k select")
-	assert.NotContains(t, view, "menu")
+	assert.Contains(t, view, "space menu")
 	assert.Contains(t, view, "a write")
 	assert.Contains(t, view, "quit")
 	assert.NotContains(t, view, "->")

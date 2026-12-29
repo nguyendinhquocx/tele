@@ -830,6 +830,7 @@ func (ml *MessageList) captionLines(text string, entities []domain.MessageEntity
 
 func (ml *MessageList) View() string {
 	ml.selRectOK = false
+	ml.rowSpans = ml.rowSpans[:0]
 	if ml.viewWidth <= 0 || ml.viewHeight <= 0 {
 		return ""
 	}
@@ -895,6 +896,7 @@ func (ml *MessageList) View() string {
 			ml.selRectOK = true
 		}
 
+		ml.rowSpans = append(ml.rowSpans, rowSpan{len(allLines), len(allLines) + len(itemLines), i})
 		allLines = append(allLines, itemLines...)
 		// Stopping as soon as the frame is full is what keeps this loop off the
 		// whole history - but only away from the bottom. At the bottom the frame
@@ -944,6 +946,10 @@ func (ml *MessageList) View() string {
 		}
 	}
 
+	for i := range ml.rowSpans {
+		ml.rowSpans[i].top += delta
+		ml.rowSpans[i].bottom += delta
+	}
 	if ml.selRectOK {
 		ml.selRect = Rect{Top: selTopRaw + delta, Left: selLeft, Height: selHeight, Width: selWidth}
 	}

@@ -230,6 +230,8 @@ type RootModel struct {
 	folderBar        *screens.FoldersModel
 	logo             components.LogoLoader
 	lastChatPath     string
+	lastClickID      int
+	lastClickAt      time.Time
 	restoreLastChat  bool
 	typingSerial     int
 	// msgHighlightSerial guards the jump-to message-highlight fade loop so a

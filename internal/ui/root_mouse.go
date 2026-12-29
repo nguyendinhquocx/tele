@@ -1,12 +1,16 @@
 package ui
 
 import (
+	"time"
+
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/sorokin-vladimir/tele/internal/ui/components"
 	"github.com/sorokin-vladimir/tele/internal/ui/keys"
 	"github.com/sorokin-vladimir/tele/internal/ui/screens"
 )
+
+const doubleClick = 500 * time.Millisecond
 
 // region identifies a clickable/scrollable area of the main screen.
 type region int
@@ -162,7 +166,20 @@ func (m RootModel) handleMouseClick(mo tea.Mouse) (tea.Model, tea.Cmd) {
 
 	case regionMessages:
 		res, fcmd := m.focusPane(FocusChat)
-		return res, tea.Batch(blurCmd, fcmd)
+		m = res.(RootModel)
+		// A click selects the message; a second one soon after opens it.
+		id, ok := m.chat.SelectMessageAtRow(localY)
+		if !ok {
+			return m, tea.Batch(blurCmd, fcmd)
+		}
+		double := id == m.lastClickID && time.Since(m.lastClickAt) < doubleClick
+		m.lastClickID, m.lastClickAt = id, time.Now()
+		if double {
+			m.lastClickID = 0
+			next, ocmd := m.handleOpen()
+			return next, tea.Batch(blurCmd, fcmd, ocmd)
+		}
+		return m, tea.Batch(blurCmd, fcmd)
 
 	case regionComposer:
 		res, fcmd := m.focusPane(FocusChat)
