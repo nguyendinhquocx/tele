@@ -138,6 +138,24 @@ func (c *Composer) SetPlaceholder(s string) { c.ta.Placeholder = s }
 // Placeholder returns the current placeholder text (test accessor).
 func (c *Composer) Placeholder() string { return c.ta.Placeholder }
 
+// ClearText empties the draft only: a reply, edit or attachment stays.
+func (c *Composer) ClearText() {
+	c.ta.Reset()
+	c.pending = nil
+}
+
+// BackslashNewline turns a backslash right before the cursor into a line break,
+// for terminals that send shift+enter as a plain enter.
+func (c *Composer) BackslashNewline() bool {
+	before := c.currentRowBeforeCursor()
+	if len(before) == 0 || before[len(before)-1] != '\\' {
+		return false
+	}
+	c.ta, _ = c.ta.Update(tea.KeyPressMsg{Code: tea.KeyBackspace})
+	c.ta.InsertRune('\n')
+	return true
+}
+
 func (c *Composer) Reset() {
 	c.ta.Reset()
 	c.replyPreview = ""

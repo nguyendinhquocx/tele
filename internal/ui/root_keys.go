@@ -226,6 +226,21 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		if keys.NormalizeKey(keyStr) == "ctrl+t" && len(m.pendingAttachments) > 0 {
 			return m.toggleSendAs()
 		}
+		// ctrl+c empties the draft first; on an empty one it quits.
+		if keys.NormalizeKey(keyStr) == "ctrl+c" {
+			if m.chat.DraftText() != "" {
+				m.chat.ClearDraftText()
+				return m, m.syncMentionPopup()
+			}
+			if next, cmd, ok := m.globalAction(m.keyMap.Resolve(keys.ContextGlobal, "ctrl+c")); ok {
+				return next, cmd
+			}
+		}
+		// esc first backs out of a reply or edit, staying where it is.
+		if keyStr == "esc" && m.pendingReplyOrEdit() {
+			m.chat.ClearPendingAction()
+			return m, nil
+		}
 		if keyStr == "esc" {
 			// esc only leaves insert mode; a staged attachment is kept (drop it
 			// explicitly with the cancel key in normal mode).
@@ -339,6 +354,10 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		if next, cmd, handled := m.visualAction(action); handled {
 			return next, cmd
 		}
+	}
+	if action == keys.ActionNormal && m.focus == FocusChat && m.pendingReplyOrEdit() {
+		m.chat.ClearPendingAction()
+		return m, nil
 	}
 	// Mode is a consequence of the resolved action.
 	switch action {
@@ -524,4 +543,8 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 
 	return m, nil
+}
+
+func (m RootModel) pendingReplyOrEdit() bool {
+	return m.chat != nil && (m.chat.ReplyToMsgID() != 0 || m.chat.EditMsgID() != 0)
 }

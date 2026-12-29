@@ -428,8 +428,18 @@ func (m *ChatModel) HighlightedMsgID() int { return m.msgList.HighlightedMsgID()
 
 // HighlightStep returns the current jump-to highlight fade step (0 when none).
 func (m *ChatModel) HighlightStep() int { return m.msgList.HighlightStep() }
-func (m *ChatModel) ReplyToMsgID() int  { return m.replyToMsgID }
-func (m *ChatModel) EditMsgID() int     { return m.editMsgID }
+
+// DraftText is what the composer holds.
+func (m *ChatModel) DraftText() string { return m.composer.Value() }
+
+// ClearDraftText empties the composer, keeping a reply or edit.
+func (m *ChatModel) ClearDraftText() {
+	m.composer.ClearText()
+	m.syncMsgListHeight()
+}
+
+func (m *ChatModel) ReplyToMsgID() int { return m.replyToMsgID }
+func (m *ChatModel) EditMsgID() int    { return m.editMsgID }
 
 // SetTypingLabel sets the active typing label and resets the animation frame.
 func (m *ChatModel) SetTypingLabel(base string) {
@@ -761,6 +771,10 @@ func (m *ChatModel) Update(msg tea.Msg) (layout.Pane, tea.Cmd) {
 
 	case tea.KeyPressMsg:
 		if m.composerFocused {
+			if msg.Code == tea.KeyEnter && msg.Mod == 0 && m.composer.BackslashNewline() {
+				m.syncMsgListHeight()
+				return m, nil
+			}
 			// With the host away nothing reaches it: what was typed stays, to
 			// be sent once the host is back (#210).
 			if msg.Code == tea.KeyEnter && msg.Mod == 0 && m.hostAway {
