@@ -1,8 +1,6 @@
-# Quoc Mono: black text on a white canvas, borders painted white so they
-# disappear. Images and emoji keep their own colors.
+# Quoc Mono: black text and black borders on a white canvas.
+# Images and emoji keep their own colors.
 #
-# A token holds a color only, so border cells still take space; removing them
-# needs a source change.
 
 # Canvas. Setting it also makes the composer use its light styles.
 background: "#ffffff"
@@ -56,12 +54,12 @@ reaction_chosen: "#000000"
 unread_reaction: "#000000"
 unread_mention: "#000000"
 
-# Borders: white on white.
-border_pane_active: "#ffffff"
-border_bubble_in: "#ffffff"
-border_bubble_out: "#ffffff"
-border_overlay: "#999999"
-border_composer_focused: "#ffffff"
+# Borders.
+border_pane_active: "#000000"
+border_bubble_in: "#000000"
+border_bubble_out: "#000000"
+border_overlay: "#000000"
+border_composer_focused: "#000000"
 border_composer_flash: "#000000"
 border_status_sep: "#ffffff"
 
@@ -74,7 +72,7 @@ markup_self_mention_fg: "#000000"
 highlight_accent: "#999999"
 highlight_error: "#000000"
 highlight_base_chat: "#000000"
-highlight_base_bubble: "#ffffff"
+highlight_base_bubble: "#000000"
 overlay_dim: "#bbbbbb"
 
 # Composer.
