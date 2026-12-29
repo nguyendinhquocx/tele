@@ -866,7 +866,7 @@ func (m *ChatModel) View() string {
 	}
 	if m.header.ChatID == 0 && m.msgList.Count() == 0 {
 		return lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center,
-			m.logo.View(), lipgloss.WithWhitespaceStyle(theme.NewStyle()))
+			"", lipgloss.WithWhitespaceStyle(theme.NewStyle()))
 	}
 	if m.newCount > 0 {
 		return m.msgList.View() + "\n" + m.newLine() + "\n" + m.composer.View()

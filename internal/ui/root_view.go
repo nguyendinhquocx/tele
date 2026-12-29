@@ -200,6 +200,9 @@ func (m RootModel) View() tea.View {
 		content = m.noticeView(content)
 	}
 	content = m.fillCanvas(content)
+	if stripForConsole {
+		content = consoleSafe(content)
+	}
 	v := tea.NewView(content)
 	v.AltScreen = true
 	// Enable mouse reporting (clicks + wheel). CellMotion delivers button and

@@ -13,7 +13,6 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/charmbracelet/x/term"
 	"go.uber.org/zap"
 
 	"github.com/sorokin-vladimir/tele/internal/config"
@@ -145,13 +144,6 @@ func (c *Client) Run() error {
 	// the reset directly.
 	_, _ = fmt.Fprint(os.Stdout, ansi.ResetModeLightDark)
 
-	// Leave something in the scrollback: which build ran, as whom, and where to
-	// look afterwards. Skipped when the run failed (the error is the message) or
-	// when stdout is not a terminal, so piping tele stays clean.
-	if err == nil && term.IsTerminal(os.Stdout.Fd()) {
-		home, _ := os.UserHomeDir()
-		_, _ = fmt.Fprint(os.Stdout, c.farewell(home))
-	}
 	// What was being typed when the host went is the person's, and nothing
 	// else kept it: it is handed back where they can copy it (#208).
 	if shell, ok := final.(ui.Shell); ok && shell.Unsent() != "" {
