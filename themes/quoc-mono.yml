@@ -1,0 +1,90 @@
+# Quoc Mono: black text on a white canvas, borders painted white so they
+# disappear. Images and emoji keep their own colors.
+#
+# A token holds a color only, so border cells still take space; removing them
+# needs a source change.
+
+# Canvas. Setting it also makes the composer use its light styles.
+background: "#ffffff"
+
+# Surfaces.
+surface_overlay: "#f2f2f2"
+surface_help: "#f2f2f2"
+surface_toast: "#f2f2f2"
+surface_status_bar: "#ffffff"
+surface_selected: "#e6e6e6"
+surface_self_mention: "#e6e6e6"
+surface_code: "#f2f2f2"
+
+# Text.
+text: "#000000"
+text_dim: "#666666"
+text_muted: "#666666"
+text_faint: "#666666"
+text_subtle: "#666666"
+text_on_surface: "#000000"
+text_status_bar: "#000000"
+text_on_selected: "#000000"
+text_on_selected_muted: "#333333"
+text_on_toast: "#000000"
+text_mode_label: "#000000"
+text_code: "#000000"
+
+# Accents.
+accent: "#000000"
+accent_on_surface: "#000000"
+accent_status_bar: "#000000"
+accent_insert: "#000000"
+accent_mode_normal: "#ffffff"
+accent_mode_insert: "#e6e6e6"
+
+# Status and message state.
+status_error: "#000000"
+status_warning: "#000000"
+status_info: "#000000"
+status_online: "#000000"
+tick_sent: "#666666"
+tick_outbox: "#666666"
+tick_read: "#000000"
+tick_failed: "#000000"
+name_incoming: "#000000"
+name_editing: "#000000"
+indicator: "#000000"
+unread_separator: "#666666"
+waveform_played: "#000000"
+reaction_chosen: "#000000"
+unread_reaction: "#000000"
+unread_mention: "#000000"
+
+# Borders: white on white.
+border_pane_active: "#ffffff"
+border_bubble_in: "#ffffff"
+border_bubble_out: "#ffffff"
+border_overlay: "#999999"
+border_composer_focused: "#ffffff"
+border_composer_flash: "#000000"
+border_status_sep: "#ffffff"
+
+# Message markup.
+markup_link: "#000000"
+markup_ref: "#000000"
+markup_self_mention_fg: "#000000"
+
+# Highlights. Interpolated, so none is not allowed here.
+highlight_accent: "#999999"
+highlight_error: "#000000"
+highlight_base_chat: "#000000"
+highlight_base_bubble: "#ffffff"
+overlay_dim: "#bbbbbb"
+
+# Composer.
+composer_counter_dim: "#666666"
+composer_glyph_idle: "#666666"
+composer_glyph_ready: "#000000"
+
+sender_palette:
+  - "#000000"
+
+logo_gradient:
+  - {pos: 0.00, color: "#000000"}
+  - {pos: 1.00, color: "#666666"}
