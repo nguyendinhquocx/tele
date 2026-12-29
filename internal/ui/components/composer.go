@@ -564,6 +564,9 @@ func (c *Composer) applyTheme() {
 	// and the variant above already keeps it legible.
 	if fg := theme.T().Text; !theme.IsNone(fg) {
 		s.Focused.Text = s.Focused.Text.Foreground(fg)
+		// The component defaults the cursor to ANSI 7, a pale grey that vanishes on a
+		// light canvas. Draw it in the body text colour instead.
+		s.Cursor.Color = fg
 	}
 
 	if painted {
