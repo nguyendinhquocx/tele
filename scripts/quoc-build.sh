@@ -23,7 +23,8 @@ fi
 
 # A running exe can be renamed but not overwritten.
 rm -f "$dir"/tele-prev*.exe 2>/dev/null || true
-mv "$dir/tele.exe" "$dir/tele-prev-$$.exe"
+mkdir -p "$dir"
+[ -f "$dir/tele.exe" ] && mv "$dir/tele.exe" "$dir/tele-prev-$$.exe"
 mv "$out" "$dir/tele.exe"
 
 pid="$("$dir/tele.exe" daemon status 2>/dev/null | grep -oE 'pid [0-9]+' | grep -oE '[0-9]+' || true)"
