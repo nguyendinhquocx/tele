@@ -168,7 +168,8 @@ func (c *Client) buildRoot(ctx context.Context, first bool) ui.RootModel {
 	root = root.WithContext(ctx).WithImageMode(c.imageMode).WithConfig(cfg).WithKeyMap(c.keyMap).WithOwner(c.c.Attachment).
 		WithLogger(c.c.Log).WithConfigReload(c.reloadOwn).WithHostReload(hostReload(c.c.Attachment)).
 		WithSettingsStore(NewWindowSettings(c.c.Store, c.c.Attachment)).WithLogPath(c.c.LogPath).
-		WithOtherWindows(c.c.OtherWindows)
+		WithOtherWindows(c.c.OtherWindows).
+		WithLastChat(filepath.Join(c.c.StateDir, "last-chat.json"), first)
 	root.SetLoginModel(screens.NewLoginModel())
 	root.SetTmpDir(c.nextScreenDir())
 	if first {

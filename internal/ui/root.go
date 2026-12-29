@@ -229,6 +229,8 @@ type RootModel struct {
 	mentionMembers   map[int64][]domain.ChatMember
 	folderBar        *screens.FoldersModel
 	logo             components.LogoLoader
+	lastChatPath     string
+	restoreLastChat  bool
 	typingSerial     int
 	// msgHighlightSerial guards the jump-to message-highlight fade loop so a
 	// newer highlight or a stale tick is ignored.

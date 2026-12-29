@@ -13,6 +13,7 @@ func (m RootModel) updateNetworkMsg(msg tea.Msg) (RootModel, tea.Cmd) {
 	switch msg := msg.(type) {
 	case screens.OpenChatMsg:
 		m.searchModel = nil
+		m.saveLastChat(msg)
 		if msg.IsForum {
 			// A forum opens through its topic list: it has no history of its
 			// own. A notification names the topic it came from, and opens that.
@@ -31,6 +32,12 @@ func (m RootModel) updateNetworkMsg(msg tea.Msg) (RootModel, tea.Cmd) {
 
 	case screens.OpenTopicMsg:
 		m.searchModel = nil
+		if m.forum != nil {
+			m.saveLastChat(screens.OpenChatMsg{
+				ChatID: msg.ChatID, Title: m.forum.Title(),
+				IsForum: true, TopicID: msg.TopicID, TopicTitle: msg.Title,
+			})
+		}
 		return m.openTopic(msg)
 
 	case screens.LeaveForumMsg:

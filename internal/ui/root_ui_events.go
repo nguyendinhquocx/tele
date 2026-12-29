@@ -122,7 +122,10 @@ func (m RootModel) updateUIMsg(msg tea.Msg) (RootModel, tea.Cmd) {
 		m.subscribeChatList()
 		// The spinner loop is (re)started by ensureAnimationTicks when an actual
 		// spinner is active (e.g. chats still loading); no unconditional start.
-		return m, m.noticeAfterLoginCmd()
+		// Only the first arrival reopens: a later login may be another account.
+		reopen := m.lastChatCmd()
+		m.restoreLastChat = false
+		return m, tea.Batch(m.noticeAfterLoginCmd(), reopen)
 
 	case screens.CloseSearchMsg:
 		m.searchModel = nil
