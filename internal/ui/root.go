@@ -245,7 +245,11 @@ type RootModel struct {
 	videoPlayer         *videoPlayer
 	photoViewer         *photoViewer
 	pendingAttachments  []pendingAttachment
-	lastPickerDir       string
+	// pastedPaths is the text the staged attachments were pasted as, so that
+	// backspace on an empty draft can turn them back into text.
+	pastedPaths   string
+	zipping       int // folders still being archived
+	lastPickerDir string
 
 	// logoTicking / spinnerTicking track whether each animation loop is currently
 	// scheduled. The loops self-stop when nothing is visible/active and are
@@ -843,6 +847,8 @@ func (m RootModel) updateInner(msg tea.Msg) (tea.Model, tea.Cmd) {
 		components.ComposerFlashOffMsg,
 		tea.PasteMsg:
 		return m.updateUIMsg(msg)
+	case folderZippedMsg:
+		return m.handleFolderZipped(msg)
 	// mouse input
 	case tea.MouseClickMsg, tea.MouseWheelMsg:
 		return m.handleMouse(msg)

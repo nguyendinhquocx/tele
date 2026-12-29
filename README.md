@@ -7,6 +7,7 @@ Telegram trong terminal, dùng trên Windows + WezTerm. Fork từ [sorokin-vladi
 - Theme `quoc-mono`: chữ đen nền trắng, viền đen.
 - Mở lại chat hoặc topic xem gần nhất.
 - Bấm chuột chọn tin, bấm đúp để mở; bấm folder để chọn.
+- Dán đường dẫn vào ô chat (hoặc kéo thả từ Explorer) thì gửi file; folder được nén zip. `Backspace` khi ô trống đổi lại thành chữ.
 - Lưu file (`s`) thì đường dẫn được copy vào clipboard.
 - Ô nhập: `\` rồi `Enter` xuống dòng, `Ctrl+C` xoá chữ, `Esc` bỏ reply trước khi rời.
 - Footer ghi rõ phím.

@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"strings"
 	tea "charm.land/bubbletea/v2"
 	uv "github.com/charmbracelet/ultraviolet"
 
@@ -272,6 +273,8 @@ func (m RootModel) updateUIMsg(msg tea.Msg) (RootModel, tea.Cmd) {
 		return m, cmd
 
 	case tea.PasteMsg:
+		// The Windows console puts a NUL in a paste for each Shift press.
+		msg.Content = strings.ReplaceAll(msg.Content, "\x00", "")
 		// The terminal's own paste (cmd+v, ctrl+shift+v) into a login field: a
 		// code copied from another device, a password from a manager (#284).
 		if m.screen == ScreenLogin {
@@ -290,6 +293,9 @@ func (m RootModel) updateUIMsg(msg tea.Msg) (RootModel, tea.Cmd) {
 		if m.messageSearch != nil {
 			_, cmd := m.messageSearch.Update(msg)
 			return m, cmd
+		}
+		if next, cmd, ok := m.stagePastedPaths(msg.Content); ok {
+			return next, cmd
 		}
 		if m.focus == FocusChat {
 			newPane, cmd := m.chat.Update(msg)

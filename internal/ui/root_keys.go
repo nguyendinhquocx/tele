@@ -236,6 +236,18 @@ func (m RootModel) handleMainKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				return next, cmd
 			}
 		}
+		if keyStr == "enter" && m.zipping > 0 {
+			return m, func() tea.Msg {
+				return StatusErrMsg{Text: "still zipping…", Sev: components.SeverityWarning}
+			}
+		}
+		// backspace on an empty draft turns pasted files back into their text.
+		if keyStr == "backspace" && m.pastedPaths != "" && m.chat.DraftText() == "" {
+			text := m.pastedPaths
+			m.clearPendingAttachments()
+			m.chat.SetComposerValue(text)
+			return m, nil
+		}
 		// esc first backs out of a reply or edit, staying where it is.
 		if keyStr == "esc" && m.pendingReplyOrEdit() {
 			m.chat.ClearPendingAction()

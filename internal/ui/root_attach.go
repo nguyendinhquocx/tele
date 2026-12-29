@@ -173,12 +173,14 @@ func (m *RootModel) popPendingAttachment() {
 	m.pendingAttachments = m.pendingAttachments[:len(m.pendingAttachments)-1]
 	m.syncAttachmentChips()
 	if len(m.pendingAttachments) == 0 {
+		m.pastedPaths = ""
 		m.statusBar.SetAttachStaged(false)
 	}
 }
 
 func (m *RootModel) clearPendingAttachments() {
 	m.pendingAttachments = nil
+	m.pastedPaths = ""
 	m.chat.ClearAttachment()
 	m.statusBar.SetAttachStaged(false)
 }
